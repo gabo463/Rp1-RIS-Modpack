@@ -26,12 +26,17 @@ the mod this modpack integrates are
  Kerbal Reusability Expansion,
  Tundra Exploration,
  Knes,
+ Buran Orbiter Construction Kit,
+ Tantares (RN mods are still supported though),
+ 
 
 Programs: 
 both what is in 
 https://github.com/gabo463/RP-1/releases/tag/3.0
 and 
 https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.6.2
+
+Want a more in depth look at the programs?    
 
 this comes along with some custom programs and added features
 you should be aware of extra details by interacting with gabo or any of the contributors
