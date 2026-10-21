@@ -36,7 +36,226 @@ https://github.com/gabo463/RP-1/releases/tag/3.0
 and 
 https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.6.2
 
-Want a more in depth look at the programs?    
+Want a more in depth look at the programs? 
+Heres them all listed out!
+
+Early Rocket Development
+
+
+
+Suborbital Research
+
+
+
+Early Satellites - Light
+
+
+
+Early Satellites - Heavy
+
+
+
+X-Plane Research
+
+
+
+Crewed Orbit
+
+
+
+Advanced Crewed Orbit
+
+
+
+Early Space Planes
+
+
+
+Earth Observation Science 1
+
+
+
+Earth Observation Science 2
+
+
+
+Earth Observation Science 3
+
+
+
+Skopos Commercial Applications 0
+
+
+
+Skopos Commercial Applications 1
+
+
+
+Skopos Commercial Applications 2
+
+
+
+Skopos Commercial Applications 3
+
+
+
+Early Lunar Probes
+
+
+
+Uncrewed Lunar Surface
+
+
+
+Crewed Lunar
+
+
+
+Early Lunar Habitation
+
+
+
+Early Earth Space Station
+
+
+
+Early Inner Planet Probes
+
+
+
+Mercury Exploration
+
+
+
+Venus Surface Exploration
+
+
+
+Mars Surface Exploration
+
+
+
+Advanced Mars Surface Exploration
+
+
+
+Small Bodies Flyby
+
+
+
+Asteroid Exploration
+
+
+
+Advanced X-Plane Research
+
+
+
+Advanced Space Planes
+
+
+
+Reusability Development
+
+
+
+Great Observatories
+
+
+
+Solar Exploration
+
+
+
+Jupiter Observation
+
+
+
+Jupiter Moon Landings
+
+
+
+Saturn Observation
+
+
+
+Saturn Moon Landings
+
+
+
+Outer Planet Flyby
+
+
+
+Outer Gas Giant Survey
+
+
+
+Uranus Moon Landings
+
+
+
+Neptune Moon Exploration
+
+
+
+Pluto Landings
+
+
+
+Crewed Mars Exploration
+
+
+
+International Nuclear Propulsion Accord
+
+
+
+Deep Space Crewed Exploration Accord
+
+
+
+Crewed Venus Exploration
+
+
+
+Crewed Mercury Exploration
+
+
+
+Crewed Asteroid Exploration
+
+
+
+Crewed Jupiter Exploration
+
+
+
+Crewed Saturn Exploration
+
+
+
+Crewed Uranus Exploration
+
+
+
+Crewed Neptune Exploration
+
+
+
+Interstellar Probes
+
+
+
+Commercial Launch Development
+
+
+
+Commercial Orbital Transportation
+
+
+
+Commercial Crew
 
 this comes along with some custom programs and added features
 you should be aware of extra details by interacting with gabo or any of the contributors
