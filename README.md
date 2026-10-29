@@ -207,11 +207,11 @@ Crewed Mars Exploration
 
 
 
-International Nuclear Propulsion Accord
+Nuclear Propulsion Development
 
 
 
-Deep Space Crewed Exploration Accord
+Deep Space Propulsion Development
 
 
 
