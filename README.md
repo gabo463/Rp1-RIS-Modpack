@@ -129,7 +129,7 @@ Want a more in-depth look? Here is every program, listed out.
 <details>
 <summary><b>Propulsion and Interstellar</b></summary>
 
-- Reusable Cislunar Transport
+- Reusable Spacecraft Development
 - Interstellar Probes
 
 </details>
