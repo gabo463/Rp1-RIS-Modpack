@@ -1,261 +1,155 @@
-# Rp1-RIS-Modpack
-Custom International space race  rp1 modpack 
-this pack contains custom  program part addition and ect that are not in the base mod pack 
+<div align="center">
 
+# RP1-RIS-Modpack
 
+**A custom International Space Race modpack for RP-1**
 
-This modpack contains Pr's from vaious authors mainly myself and @WithCrow 
+Extra programs, parts, and mods that aren't in the base RP-1 modpack.
 
-the mod this modpack integrates are 
- Fuji,
- PLANA,
- Near Future Lunch Vehicle (Cargo Bays),
- Sandcastle,
- Artemis construction kits,
- Aquila Lunar Lander mod,
- CST Starliner from Boring crew service,
- Near Future Spacecraft,
- IsaQuest's Blue Moon Lander mod,
- Benjee10_Suits headpieces,
- additional kerbal-atomics engines,
- NFE( Near Future Electric) utilities,
- FFT Extra engine/Utilities,
- Planetside Exploration Technologies,
- KIU Human Spaceflight,
- MK-33, 
- Kerbal Reusability Expansion,
- Tundra Exploration,
- Knes,
- Buran Orbiter Construction Kit,
- Tantares (RN mods are still supported though),
- 
+</div>
 
-Programs: 
-both what is in 
-https://github.com/gabo463/RP-1/releases/tag/3.0
-and 
-https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.6.2
+---
 
-Want a more in depth look at the programs? 
-Heres them all listed out!
+## About
 
-Early Rocket Development
+This modpack adds custom programs, parts, and other additions that are not found in the base RP-1 modpack. It contains PRs from various authors, mainly myself and [@WithCrow](https://github.com/WithCrow).
 
+## Integrated Mods
 
+| | | |
+|---|---|---|
+| Fuji | PLANA | Near Future Launch Vehicles (Cargo Bays) |
+| Sandcastle | Artemis Construction Kits | Aquila Lunar Lander |
+| CST Starliner (Boring Crew Services) | Near Future Spacecraft | IsaQuest's Blue Moon Lander |
+| Benjee10_Suits (headpieces) | Additional Kerbal Atomics engines | Near Future Electric (NFE) utilities |
+| FFT Extra engines / utilities | Planetside Exploration Technologies | KIU Human Spaceflight |
+| MK-33 | Kerbal Reusability Expansion | Tundra Exploration |
+| KNES | Buran Orbiter Construction Kit | Tantares (RN mods are still supported) |
 
-Suborbital Research
+## Programs
 
+This pack includes the programs from both of these releases:
 
+- [gabo463/RP-1 v3.0](https://github.com/gabo463/RP-1/releases/tag/3.0)
+- [WithCrow/RP-1_Crow v1.6.2](https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.6.2)
 
-Early Satellites - Light
+Want a more in-depth look? Here is every program, listed out.
 
+<details>
+<summary><b>Early Programs</b></summary>
 
+- Early Rocket Development
+- Suborbital Research
+- Early Satellites - Light
+- Early Satellites - Heavy
+- X-Plane Research
+- Crewed Orbit
+- Advanced Crewed Orbit
+- Early Space Planes
 
-Early Satellites - Heavy
+</details>
 
+<details>
+<summary><b>Earth Observation and Commercial Applications</b></summary>
 
+- Earth Observation Science 1
+- Earth Observation Science 2
+- Earth Observation Science 3
+- Skopos Commercial Applications 0
+- Skopos Commercial Applications 1
+- Skopos Commercial Applications 2
+- Skopos Commercial Applications 3
 
-X-Plane Research
+</details>
 
+<details>
+<summary><b>Lunar and Earth Orbit</b></summary>
 
+- Early Lunar Probes
+- Uncrewed Lunar Surface
+- Crewed Lunar
+- Early Lunar Habitation
+- Early Earth Space Station
 
-Crewed Orbit
+</details>
 
+<details>
+<summary><b>Inner Planets and Small Bodies</b></summary>
 
+- Early Inner Planet Probes
+- Mercury Exploration
+- Venus Surface Exploration
+- Mars Surface Exploration
+- Advanced Mars Surface Exploration
+- Small Bodies Flyby
+- Asteroid Exploration
 
-Advanced Crewed Orbit
+</details>
 
+<details>
+<summary><b>Advanced Aerospace and Observatories</b></summary>
 
+- Advanced X-Plane Research
+- Advanced Space Planes
+- Reusability Development
+- Great Observatories
+- Solar Exploration
 
-Early Space Planes
+</details>
 
+<details>
+<summary><b>Outer Planets</b></summary>
 
+- Jupiter Observation
+- Jupiter Moon Landings
+- Saturn Observation
+- Saturn Moon Landings
+- Outer Planet Flyby
+- Outer Gas Giant Survey
+- Uranus Moon Landings
+- Neptune Moon Exploration
+- Pluto Landings
 
-Earth Observation Science 1
+</details>
 
+<details>
+<summary><b>Crewed Deep Space</b></summary>
 
+- Crewed Mars Exploration
+- Crewed Venus Exploration
+- Crewed Mercury Exploration
+- Crewed Asteroid Exploration
+- Crewed Jupiter Exploration
+- Crewed Saturn Exploration
+- Crewed Uranus Exploration
+- Crewed Neptune Exploration
 
-Earth Observation Science 2
+</details>
 
+<details>
+<summary><b>Propulsion and Interstellar</b></summary>
 
+- Nuclear Propulsion Development
+- Deep Space Propulsion Development
+- Interstellar Probes
 
-Earth Observation Science 3
+</details>
 
+<details>
+<summary><b>Commercial Space</b></summary>
 
+- Commercial Launch Development
+- Commercial Orbital Transportation
+- Commercial Crew
 
-Skopos Commercial Applications 0
+</details>
 
+## Custom Content
 
+This pack also ships with some custom programs and added features. For extra details, reach out to gabo or any of the contributors.
 
-Skopos Commercial Applications 1
+## Credits
 
-
-
-Skopos Commercial Applications 2
-
-
-
-Skopos Commercial Applications 3
-
-
-
-Early Lunar Probes
-
-
-
-Uncrewed Lunar Surface
-
-
-
-Crewed Lunar
-
-
-
-Early Lunar Habitation
-
-
-
-Early Earth Space Station
-
-
-
-Early Inner Planet Probes
-
-
-
-Mercury Exploration
-
-
-
-Venus Surface Exploration
-
-
-
-Mars Surface Exploration
-
-
-
-Advanced Mars Surface Exploration
-
-
-
-Small Bodies Flyby
-
-
-
-Asteroid Exploration
-
-
-
-Advanced X-Plane Research
-
-
-
-Advanced Space Planes
-
-
-
-Reusability Development
-
-
-
-Great Observatories
-
-
-
-Solar Exploration
-
-
-
-Jupiter Observation
-
-
-
-Jupiter Moon Landings
-
-
-
-Saturn Observation
-
-
-
-Saturn Moon Landings
-
-
-
-Outer Planet Flyby
-
-
-
-Outer Gas Giant Survey
-
-
-
-Uranus Moon Landings
-
-
-
-Neptune Moon Exploration
-
-
-
-Pluto Landings
-
-
-
-Crewed Mars Exploration
-
-
-
-Nuclear Propulsion Development
-
-
-
-Deep Space Propulsion Development
-
-
-
-Crewed Venus Exploration
-
-
-
-Crewed Mercury Exploration
-
-
-
-Crewed Asteroid Exploration
-
-
-
-Crewed Jupiter Exploration
-
-
-
-Crewed Saturn Exploration
-
-
-
-Crewed Uranus Exploration
-
-
-
-Crewed Neptune Exploration
-
-
-
-Interstellar Probes
-
-
-
-Commercial Launch Development
-
-
-
-Commercial Orbital Transportation
-
-
-
-Commercial Crew
-
-this comes along with some custom programs and added features
-you should be aware of extra details by interacting with gabo or any of the contributors
+- [@gabo463](https://github.com/gabo463)
+- [@WithCrow](https://github.com/WithCrow)
+- All the mod authors listed above, plus the other PR contributors
