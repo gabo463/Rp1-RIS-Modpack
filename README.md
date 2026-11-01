@@ -129,8 +129,7 @@ Want a more in-depth look? Here is every program, listed out.
 <details>
 <summary><b>Propulsion and Interstellar</b></summary>
 
-- Nuclear Propulsion Development
-- Deep Space Propulsion Development
+- Reusable Cislunar Transport
 - Interstellar Probes
 
 </details>
