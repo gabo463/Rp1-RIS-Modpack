@@ -37,6 +37,10 @@ namespace RP0
         public static double EditorRolloutCost = 0;
         public static double EditorReconditionCost = 0;
         public static double EditorRolloutBP = 0;
+        public static double EditorRefurbishmentCost = 0;
+        public static double EditorRefurbishmentBP = 0;
+        /// <summary>Funds charged (negative: refunded) for parts when saving the current edit.</summary>
+        public static double EditorPartCostDelta = 0;
         public static double EditorUnlockCosts = 0;
         public static double EditorToolingCosts = 0;
         public static List<string> EditorRequiredTechs = new List<string>();
@@ -207,13 +211,9 @@ namespace RP0
 
             KCTSettings.Instance.Load();
 
-            if (PresetManager.Instance == null)
-            {
-                PresetManager.Instance = new PresetManager();
-            }
-            PresetManager.Instance.SetActiveFromSaveData();
+            SCMSaveSettings.LoadForCurrentSave();
 
-            if (HighLogic.LoadedScene == GameScenes.SPACECENTER || PresetManager.Instance.ActivePreset?.GeneralSettings?.Enabled == true)
+            if (HighLogic.LoadedScene == GameScenes.SPACECENTER || SCMSaveSettings.Instance?.Enabled == true)
             {
                 var obj = new GameObject("KCTToolbarControl");
                 ToolbarControl = obj.AddComponent<ToolbarControl>();
@@ -241,7 +241,7 @@ namespace RP0
 
             if (IsFirstStart)
             {
-                PresetManager.Instance.SaveActiveToSaveData();
+                SCMSaveSettings.Instance.Save();
             }
 
             if (KCT_GUI.IsPrimarilyDisabled &&
@@ -252,7 +252,7 @@ namespace RP0
 
             KACWrapper.InitKACWrapper();
 
-            if (!PresetManager.Instance.ActivePreset.GeneralSettings.Enabled)
+            if (!SCMSaveSettings.Instance.Enabled)
             {
                 if (InputLockManager.GetControlLock(SCMKSCLock) == ControlTypes.KSC_FACILITIES)
                     InputLockManager.RemoveControlLock(SCMKSCLock);
@@ -348,7 +348,7 @@ namespace RP0
         private void StartFinished()
         {
             RP0Debug.Log("DelayedStart start");
-            if (PresetManager.Instance?.ActivePreset == null || !PresetManager.Instance.ActivePreset.GeneralSettings.Enabled)
+            if (SCMSaveSettings.Instance?.Enabled != true)
                 return;
 
             if (KCT_GUI.IsPrimarilyDisabled && !IsSimulatedFlight) return;
@@ -462,7 +462,7 @@ namespace RP0
         public void FixedUpdate()
         {
             if (KSPUtils.CurrentGameIsMission()) return;
-            if (!PresetManager.Instance?.ActivePreset?.GeneralSettings.Enabled == true)
+            if (SCMSaveSettings.Instance?.Enabled != true)
                 return;
             double UT = Planetarium.GetUniversalTime();
             if (_lastRateUpdateUT == 0d)
@@ -1819,6 +1819,12 @@ namespace RP0
             {
                 EditorVessel.LCID = EditedVessel.LCID;
                 KCTUtilities.GetShipEditProgress(EditedVessel, out editProgressBP, out oldEditProgressPercentage, out newEditProgressPercentage);
+
+                // Mirrors KCTUtilities.TrySaveShipEdits / SaveShipEdits
+                double usedShipsCost = EditedVessel.GetTotalCost();
+                foreach (VesselProject v in MergedVessels)
+                    usedShipsCost += v.GetTotalCost();
+                EditorPartCostDelta = EditorVessel.cost - usedShipsCost;
             }
             else
             {
@@ -1878,6 +1884,10 @@ namespace RP0
                 EditorRolloutCost = 0;
                 EditorRolloutBP = 0;
             }
+
+            // Both VAB and SPH vessels can be recovered and refurbished
+            EditorRefurbishmentCost = Formula.GetRefurbishmentCost(EditorVessel);
+            EditorRefurbishmentBP = Formula.GetRefurbishmentBP(EditorVessel);
 
             Tuple<float, List<string>> unlockInfo = KCTUtilities.GetVesselUnlockInfo(ship);
             EditorUnlockCosts = unlockInfo.Item1;
@@ -2145,7 +2155,7 @@ namespace RP0
 
         private void QueueRepairFailures()
         {
-            KCT_Preset_General settings = PresetManager.Instance.ActivePreset.GeneralSettings;
+            SCMSaveSettings settings = SCMSaveSettings.Instance;
             if (settings.BuildTimes)
             {
                 var dataModule = FlightGlobals.ActiveVessel.vesselModules.Find(vm => vm is KCTVesselTracker) as KCTVesselTracker;

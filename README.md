@@ -39,7 +39,7 @@ This modpack adds custom programs, parts, and other additions that are not found
 This pack includes the programs from both of these releases:
 
 - [gabo463/RP-1 v3.0](https://github.com/gabo463/RP-1/releases/tag/3.0)
-- [WithCrow/RP-1_Crow v1.6.2](https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.6.2)
+- [WithCrow/RP-1_Crow v1.8](https://github.com/WithCrow/RP-1_Crow/releases/tag/v1.8)
 
 Want a more in-depth look? Here is every program, listed out.
 
