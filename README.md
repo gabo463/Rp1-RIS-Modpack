@@ -32,7 +32,7 @@ This modpack adds custom programs, parts, and other additions that are not found
 
 | | | |
 |---|---|---|
-| Extra Soviet/Russian engine variants |  Chinese engine variants | Late game Fusion/Fission Development Programs |
+| Extra Soviet/Russian engine variants |  Chinese engine variants |
 |  | AND MORE TO COME! |  |
 ## Programs
 
