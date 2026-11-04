@@ -1,6 +1,8 @@
 <div align="center">
 
-# RP1-RIS-Modpack
+# RP1 : STARBOUND
+<img width="4096" height="4096" alt="image" src="https://github.com/user-attachments/assets/02b9fd46-9ecb-4264-96c7-dfe2d8f9d538" />
+
 
 **A custom International Space Race modpack for RP-1**
 
@@ -26,6 +28,12 @@ This modpack adds custom programs, parts, and other additions that are not found
 | MK-33 | Kerbal Reusability Expansion | Tundra Exploration |
 | KNES | Buran Orbiter Construction Kit | Tantares (RN mods are still supported) |
 
+## Custom Additions 
+
+| | | |
+|---|---|---|
+| Extra Soviet/Russian engine variants |  Chinese engine variants | Late game Fusion/Fission Development Programs |
+|  | AND MORE TO COME! |  |
 ## Programs
 
 This pack includes the programs from both of these releases:
