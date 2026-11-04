@@ -161,4 +161,5 @@ This pack also ships with some custom programs and added features. For extra det
 
 - [@gabo463](https://github.com/gabo463)
 - [@WithCrow](https://github.com/WithCrow)
+- [@ChaoticProtocol28](https://github.com/ChaoticProtocol28)
 - All the mod authors listed above, plus the other PR contributors
