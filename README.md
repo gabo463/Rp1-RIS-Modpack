@@ -77,7 +77,9 @@ Want a more in-depth look? Here is every program, listed out.
 - Uncrewed Lunar Surface
 - Crewed Lunar
 - Early Lunar Habitation
+- Operational Lunar Habitation
 - Early Earth Space Station
+- Advanced Space Stations
 
 </details>
 
