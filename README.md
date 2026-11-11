@@ -126,6 +126,7 @@ Want a more in-depth look? Here is every program, listed out.
 <summary><b>Crewed Deep Space</b></summary>
 
 - Crewed Mars Exploration
+- Mars Habitation
 - Crewed Venus Exploration
 - Crewed Mercury Exploration
 - Crewed Asteroid Exploration
