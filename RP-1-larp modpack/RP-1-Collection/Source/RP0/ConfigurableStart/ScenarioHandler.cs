@@ -134,6 +134,7 @@ namespace RP0.ConfigurableStart
                 case Game.Modes.SCIENCE_SANDBOX:
                     RP0Debug.Log("Science Mode Detected");
                     ApplyScenarioToSandbox(CurrentScenario);
+                    StartCoroutine(ApplyScenarioToScienceMode(CurrentScenario));
                     break;
                 default:
                     break;
@@ -234,42 +235,12 @@ namespace RP0.ConfigurableStart
                 }
                 _contractsIterated = true;
 
-                if (!string.IsNullOrEmpty(scn.UnlockedTechs))
-                {
-                    Dictionary<string, bool> techIDs = Utilities.DictionaryFromCommaSeparatedString(scn.UnlockedTechs, defaultValue: false);
-
-                    Dictionary<string, string> unlockFilters;
-                    unlockFilters = string.IsNullOrEmpty(scn.PartUnlockFilters) ?
-                        null : Utilities.DictionaryFromCommaSeparatedString<string>(scn.PartUnlockFilters, defaultValue: null);
-
-                    UnlockTechnologies(techIDs, unlockFilters, scn.UnlockPartUpgrades, scn.UnlockPartsInParentNodes);
-                }
+                ApplyResearch(scn);
 
                 if (!string.IsNullOrEmpty(scn.FacilityUpgrades))
                 {
                     Dictionary<string, int> facilities = Utilities.DictionaryFromCommaSeparatedString<int>(scn.FacilityUpgrades);
                     SetFacilityLevels(facilities);
-                }
-
-                if (!string.IsNullOrEmpty(scn.RFUnlockedConfigs))
-                {
-                    string[] configs = Utilities.ArrayFromCommaSeparatedList(scn.RFUnlockedConfigs);
-                    foreach (string config in configs)
-                    {
-                        RealFuels.EntryCostDatabase.SetUnlocked(config);
-                        RP0Debug.Log($"Unlocked {config} engine config");
-                    }
-                }
-
-                if (scn.CompletedExperiments?.Count > 0)
-                {
-                    ScienceUtils.MarkExperimentsAsDone(scn.CompletedExperiments);
-                }
-
-                if (TFInterop.IsTestFlightInstalled && !string.IsNullOrEmpty(scn.TFStartingDU))
-                {
-                    Dictionary<string, float> engines = Utilities.DictionaryFromCommaSeparatedString<float>(scn.TFStartingDU);
-                    TFInterop.SetFlightDataForParts(engines);
                 }
 
                 ApplySelectedKSC();
@@ -286,15 +257,7 @@ namespace RP0.ConfigurableStart
                     SetReputation(scn.StartingRep.GetValueOrDefault(HighLogic.CurrentGame.Parameters.Career.StartingReputation));
                 }
 
-                if (scn.StartingScience != null)
-                {
-                    SetScience(scn.StartingScience.GetValueOrDefault(HighLogic.CurrentGame.Parameters.Career.StartingScience));
-                }
-
-                if (scn.SciEarned != null)
-                {
-                    SpaceCenterManagement.Instance.SciPointsTotal = scn.SciEarned.Value;
-                }
+                ApplyScience(scn);
 
                 if (scn.StartingFunds != null)
                 {
@@ -320,6 +283,99 @@ namespace RP0.ConfigurableStart
             }
             
             yield break;
+        }
+
+        /// <summary>
+        /// Applies the parts of the scenario that exist in Science mode. The date is set separately.
+        /// Funds, reputation, confidence, programs, contracts, facility levels and LCs are Career only.
+        /// </summary>
+        private IEnumerator ApplyScenarioToScienceMode(Scenario scn)
+        {
+            // Do not wait for any Career-only scenario modules here, they are never created in Science mode
+            yield return WaitForInitialization(() => ResearchAndDevelopment.Instance);
+            yield return WaitForInitialization(() => UnlockCreditHandler.Instance);
+            yield return WaitForInitialization(() => PartLoader.Instance);
+            yield return WaitForInitialization(() => SpaceCenterManagement.Instance);
+            if (TFInterop.IsTestFlightInstalled) yield return WaitForInitialization(() => TFInterop.ManagerScenarioInstance);
+
+            // FirstStart adds the default unlock credit in its Start, let that run first
+            yield return null;
+            yield return new WaitForEndOfFrame();
+
+            try
+            {
+                ApplyResearch(scn);
+                ApplySelectedKSC();
+                ApplyScience(scn);
+
+                if (scn.UnlockCredit != null)
+                {
+                    UnlockCreditHandler.Instance.SetCredit(scn.UnlockCredit.Value);
+                }
+
+                RP0Debug.Log("Scenario applied");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex);
+                ShowScenarioFailedToApplyMessage();
+            }
+
+            Destroy(this);
+        }
+
+        /// <summary>
+        /// Applies unlocked techs, engine configs, completed experiments and TestFlight data.
+        /// </summary>
+        private void ApplyResearch(Scenario scn)
+        {
+            if (!string.IsNullOrEmpty(scn.UnlockedTechs))
+            {
+                Dictionary<string, bool> techIDs = Utilities.DictionaryFromCommaSeparatedString(scn.UnlockedTechs, defaultValue: false);
+
+                Dictionary<string, string> unlockFilters;
+                unlockFilters = string.IsNullOrEmpty(scn.PartUnlockFilters) ?
+                    null : Utilities.DictionaryFromCommaSeparatedString<string>(scn.PartUnlockFilters, defaultValue: null);
+
+                UnlockTechnologies(techIDs, unlockFilters, scn.UnlockPartUpgrades, scn.UnlockPartsInParentNodes);
+            }
+
+            if (!string.IsNullOrEmpty(scn.RFUnlockedConfigs))
+            {
+                string[] configs = Utilities.ArrayFromCommaSeparatedList(scn.RFUnlockedConfigs);
+                foreach (string config in configs)
+                {
+                    RealFuels.EntryCostDatabase.SetUnlocked(config);
+                    RP0Debug.Log($"Unlocked {config} engine config");
+                }
+            }
+
+            if (scn.CompletedExperiments?.Count > 0)
+            {
+                ScienceUtils.MarkExperimentsAsDone(scn.CompletedExperiments);
+            }
+
+            if (TFInterop.IsTestFlightInstalled && !string.IsNullOrEmpty(scn.TFStartingDU))
+            {
+                Dictionary<string, float> engines = Utilities.DictionaryFromCommaSeparatedString<float>(scn.TFStartingDU);
+                TFInterop.SetFlightDataForParts(engines);
+            }
+        }
+
+        /// <summary>
+        /// Applies the current and total earned science.
+        /// </summary>
+        private void ApplyScience(Scenario scn)
+        {
+            if (scn.StartingScience != null)
+            {
+                SetScience(scn.StartingScience.GetValueOrDefault(HighLogic.CurrentGame.Parameters.Career.StartingScience));
+            }
+
+            if (scn.SciEarned != null)
+            {
+                SpaceCenterManagement.Instance.SciPointsTotal = scn.SciEarned.Value;
+            }
         }
 
         /// <summary>
@@ -830,6 +886,9 @@ namespace RP0.ConfigurableStart
 
         private static void ResetLastMaintenanceUpdate(double newUT)
         {
+            // Only exists in Career
+            if (MaintenanceHandler.Instance == null) return;
+
             try
             {
                 MaintenanceHandler.Instance.lastUpdate = newUT;
