@@ -120,7 +120,7 @@ namespace RP0.Harmony
                 }
 
                 double excessCost = UnlockCreditHandler.Instance.SpendCredit(postCMQcost, TransactionReasonsRP0.PartOrUpgradeUnlock);
-                if (excessCost > 0d)
+                if (excessCost > 0d && Funding.Instance != null) // no funds in Science mode
                 {
                     Funding.Instance.AddFunds(-excessCost * invertCMQop, TransactionReasonsRP0.PartOrUpgradeUnlock.Stock());
                 }

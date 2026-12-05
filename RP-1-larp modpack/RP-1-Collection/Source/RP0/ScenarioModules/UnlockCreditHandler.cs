@@ -153,7 +153,7 @@ namespace RP0
             double excess = SpendCredit(total, TransactionReasonsRP0.PartOrUpgradeUnlock);
 
             // Finally, pay for the excess.
-            if (excess > 0d)
+            if (excess > 0d && Funding.Instance != null) // no funds in Science mode
                 Funding.Instance.AddFunds(-excess * recipCMQMult, TransactionReasonsRP0.PartOrUpgradeUnlock.Stock());
         }
 
@@ -215,7 +215,7 @@ namespace RP0
             }
 
             double remainingCost = SpendCredit(postCMQCost, reason);
-            if (remainingCost > 0d)
+            if (remainingCost > 0d && Funding.Instance != null) // no funds in Science mode
                 Funding.Instance.AddFunds(-(float)(remainingCost * (cost / postCMQCost)), reason.Stock());
         }
 
